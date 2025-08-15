@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register with OTP</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+        background: linear-gradient(135deg, #0a8dff, #0709b1);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .register-container {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 15px;
+        width: 400px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        animation: fadeIn 1s ease-in-out;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #333;
+    }
+    .input-group {
+        margin-bottom: 1rem;
+    }
+    label {
+        font-size: 14px;
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #555;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+    }
+    input:focus {
+        border-color: #ff5e62;
+        box-shadow: 0 0 5px rgba(255, 94, 98, 0.5);
+    }
+    .otp-group {
+        display: flex;
+        gap: 10px;
+    }
+    .otp-group input {
+        flex: 2;
+    }
+    .otp-group button {
+        flex: 1;
+        background: #1b9805;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .otp-group button:hover {
+        background: #ff9966;
+    }
+    .register-btn {
+        width: 100%;
+        padding: 10px;
+        background: linear-gradient(135deg, #108312, #ff9966);
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .register-btn:hover {
+        transform: scale(1.05);
+    }
+    #successMessage {
+        text-align: center;
+        color: green;
+        margin-top: 10px;
+        font-weight: bold;
+        display: none;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<div class="register-container">
+    <h2>Create Account</h2>
+    <form id="registerForm">
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" required placeholder="Enter your full name">
+        </div>
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" required placeholder="Choose a username">
+        </div>
+        <div class="input-group">
+            <label>Mobile Number</label>
+            <input type="tel" required pattern="[0-9]{10}" placeholder="Enter 10-digit number">
+        </div>
+        <div class="input-group">
+            <label>Email (Gmail)</label>
+            <input type="email" required pattern=".+@gmail\.com" placeholder="Enter your Gmail">
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" required placeholder="Enter password">
+        </div>
+        <div class="input-group otp-group">
+            <input type="text" id="otpInput" placeholder="Enter OTP">
+            <button type="button" onclick="sendOTP()">Get OTP</button>
+        </div>
+        <button type="submit" class="register-btn">Register</button>
+    </form>
+    <div id="successMessage"></div>
+</div>
+
+<script>
+let generatedOTP = "";
+
+function sendOTP() {
+    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+    alert("Your OTP is: " + generatedOTP + " (for demo only)");
+}
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let enteredOTP = document.getElementById("otpInput").value;
+    let username = document.getElementById("username").value.trim();
+
+    if (enteredOTP === generatedOTP && generatedOTP !== "") {
+        document.getElementById("successMessage").innerText = 
+            `✅ Registration Successful! Welcome, ${username}!`;
+        document.getElementById("successMessage").style.display = "block";
+
+        this.reset();  // Clears all inputs
+        generatedOTP = ""; // Reset OTP
+    } else {
+        alert("❌ Invalid or missing OTP!");
+    }
+});
+</script>
+
+</body>
+</html>

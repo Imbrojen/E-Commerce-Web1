@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #153955;
+      --bg2: #034d82ed;
+      --card: rgba(255,255,255,0.1);
+      --border: rgba(255,255,255,0.14);
+      --text: #0b1220;
+      --muted: #4b5563;
+      --accent: #0ea5ea;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --card: rgba(255,255,255,0.06);
+        --border: rgba(255,255,255,0.08);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(255,255,255,0.18), transparent 60%),
+                  radial-gradient(1000px 600px at 80% 20%, rgba(255,255,255,0.12), transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: min(560px, 94vw);
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: saturate(130%) blur(14px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 22px 0 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .content {
+      padding: 24px 22px 22px 22px;
+    }
+
+    h1 {
+      margin: 10px 0 6px 0;
+      font-size: clamp(22px, 3.4vw, 28px);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+      color: rgb(227, 226, 227);
+    }
+    p:hover {
+      color: rgb(168, 179, 5);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform .12s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      will-change: transform;
+      user-select: none;
+    }
+
+    .btn:active { transform: translateY(1px) scale(0.996); }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(180deg, #1fb3ff, #0c8ed6);
+      box-shadow: 0 8px 18px rgba(14,165,233,0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 22px rgba(14,165,233,0.45);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+     background-color: #8c11ff;
+      
+      border-color: var(--border);
+    }
+    .divider {
+      height: 1px; width: 100%; background: var(--border);
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 8px; }
+
+    .stamp {
+      position: absolute; inset: -120px auto auto -120px; width: 320px; height: 320px; border-radius: 50%;
+      background: conic-gradient(from 90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .icon {
+      width: 18px; height: 18px; flex: 0 0 auto; opacity: .9;
+       color: rgb(255, 225, 0);
+    }
+
+    .logout-illustration {
+      margin-top: 12px; opacity: .9;
+    }
+
+    .spinner { 
+      width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.5); border-top-color: white; border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Success State */
+    .success {
+      display: none;
+      text-align: center;
+      padding: 28px 22px 30px 22px;
+    }
+    .success h2 { margin: 10px 0 8px 0; letter-spacing: -0.01em; }
+    .success p { margin-bottom: 18px; }
+
+    .check {
+      width: 62px; height: 62px; margin: 0 auto; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #34d399, #059669);
+      box-shadow: 0 12px 28px rgba(16,185,129,0.42), inset 0 1px 0 rgba(255,255,255,0.3);
+      display: grid; place-items: center;
+    }
+
+    .check svg { width: 30px; height: 30px; color: white; }
+
+    /* Responsive */
+    @media (max-width: 420px) {
+      .actions { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; align-items: flex-start; }
+    }
+    
+    .badge{
+        color: rgb(228, 238, 20);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="card" role="region" aria-labelledby="logout-title">
+      <div class="stamp" aria-hidden="true"></div>
+
+      <!-- Default / Confirm State -->
+      <div class="header">
+        <span class="badge" id="session-badge">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20Zm1 5v5a1 1 0 01-1 1H7v-2h4V7h2Z"/></svg>
+          Active session
+        </span>
+      </div>
+
+      <div class="content" id="confirm">
+        <h1 id="logout-title">Ready to log out?</h1>
+        <p >For your security, please confirm you want to end this session. Unsaved changes might be lost.</p>
+
+        <div class="logout-illustration" aria-hidden="true">
+          <svg width="100%" height="120" viewBox="0 0 480 120" fill="none">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="40" width="480" height="2" fill="url(#g)"/>
+            <circle cx="80" cy="41" r="5" fill="#fff" opacity="0.7"/>
+            <circle cx="300" cy="41" r="5" fill="#fff" opacity="0.7"/>
+            <circle cx="420" cy="41" r="5" fill="#fff" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="logoutBtn" aria-label="Log out">
+            <span class="btn-text">Log out</span>
+          </button>
+          <button class="btn btn-ghost" id="cancelBtn" aria-label="Stay signed in">Stay signed in</button>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div class="success" id="success">
+        <div class="check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h2>You're signed out</h2>
+        <p>For extra safety, close this tab or browser window. See you soon!</p>
+        <div class="actions" style="grid-template-columns: 1fr;">
+          <a class="btn btn-primary" id="goHome" href="/" role="button">Go to homepage</a>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+      <div class="footer">
+        <span class="brand">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l4 8 8 1-6 6 2 9-8-4-8 4 2-9-6-6 8-1 4-8z"/></svg>
+          <strong>Acme</strong> Account
+        </span>
+        <span id="foot-note">Tip: 
+          <span class="only-desktop">You can enable auto-logout in Settings → Security.</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const logoutBtn = document.getElementById('logoutBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const confirmEl = document.getElementById('confirm');
+    const successEl = document.getElementById('success');
+    const sessionBadge = document.getElementById('session-badge');
+
+    // Helper: show loading on button
+    function setLoading(button, loading) {
+      if (loading) {
+        button.dataset.original = button.innerHTML;
+        button.innerHTML = '<span class="spinner" aria-hidden="true"></span><span> Signing you out…</span>';
+        button.disabled = true;
+      } else {
+        button.innerHTML = button.dataset.original || '<span class="btn-text">Log out</span>';
+        button.disabled = false;
+      }
+    }
+
+    // Demo-only: simulate an async logout request
+    logoutBtn.addEventListener('click', async () => {
+      // If you have a backend: replace this block with a real request
+      // Example: await fetch('/logout', { method: 'POST', credentials: 'include' })
+
+      // Optional: clear local storage/session storage tokens
+      try {
+        localStorage.removeItem('token');
+        sessionStorage.clear();
+      } catch (_) {}
+
+      setLoading(logoutBtn, true);
+      cancelBtn.disabled = true;
+      sessionBadge.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20Zm3 6-5 6-2-2-2 2 4 4 7-8-2-2z"/></svg> Securing…';
+
+      // Simulate network delay
+      await new Promise(r => setTimeout(r, 1200));
+
+      // Transition to success
+      confirmEl.style.display = 'none';
+      successEl.style.display = 'block';
+      sessionBadge.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20Zm3 6-5 6-2-2-2 2 4 4 7-8-2-2z"/></svg> Signed out';
+
+      // Optional: redirect after a moment
+      // setTimeout(() => window.location.href = '/', 1400);
+    });
+
+    // Cancel → simply go back (or close modal if you use it as a dialog)
+    cancelBtn.addEventListener('click', () => {
+      if (document.referrer) {
+        history.back();
+      } else {
+        window.location.href = '/dashboard';
+      }
+    });
+  </script>
+</body>
+</html>
